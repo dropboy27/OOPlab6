@@ -1,0 +1,16 @@
+#include "monthlypass.h"
+
+bool MonthlyPass::isValidOn(std::chrono::sys_days date) const
+{
+    const std::chrono::sys_days start = get_start_date();
+    const std::chrono::year_month_day start_day{start};
+    std::chrono::year_month_day end_day = start_day + std::chrono::months{1};
+
+    if (!end_day.ok())
+    {
+        end_day = end_day.year() / end_day.month() / std::chrono::last;
+    }
+
+    const std::chrono::sys_days end{end_day};
+    return start <= date && date < end;
+}
