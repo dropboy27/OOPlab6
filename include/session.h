@@ -1,5 +1,8 @@
-#include <string>
+#pragma once
+
 #include <chrono>
+#include <string>
+
 struct Session
 {
     int id;

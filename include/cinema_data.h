@@ -1,6 +1,8 @@
 #pragma once
+
 #include <map>
 #include <memory>
+
 #include "pass.h"
 #include "session.h"
 #include "visit.h"
